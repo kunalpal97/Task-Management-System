@@ -14,12 +14,12 @@ public class Task {
 
     private String description;
 
-    // 🔐 Each task belongs to ONE user
+    // Each task belongs to ONE user
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    // 🔹 Constructors
+    // Constructors
     public Task() {}
 
     public Task(String title, String description, User user) {
@@ -28,7 +28,7 @@ public class Task {
         this.user = user;
     }
 
-    // 🔹 Getters & Setters
+    // Getters & Setters
     public Long getId() {
         return id;
     }

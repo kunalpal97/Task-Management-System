@@ -18,13 +18,13 @@ public class AuthController {
     private final UserService userService;
     private final JwtUtil jwtUtil;
 
-    // ✅ Constructor injection (IMPORTANT)
+    //  Constructor injection (IMPORTANT)
     public AuthController(UserService userService, JwtUtil jwtUtil) {
         this.userService = userService;
         this.jwtUtil = jwtUtil;
     }
 
-    // ===================== REGISTER =====================
+    // REGISTER Part
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody SignupRequest request) {
 
@@ -36,7 +36,7 @@ public class AuthController {
         return ResponseEntity.ok("User registered successfully");
     }
 
-    // ===================== LOGIN =====================
+    // LOGIN Part
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequest request) {
 
@@ -44,17 +44,17 @@ public class AuthController {
                 request.getEmail(),
                 request.getPassword());
 
-        // 🔐 JWT token generate
+        //  JWT token generate
         String token = jwtUtil.generateToken(user.getEmail());
 
-        // 🔁 Response body
+        //  Response body
         Map<String, String> response = new HashMap<>();
         response.put("token", token);
 
         return ResponseEntity.ok(response);
     }
 
-    // ✅ LOGOUT API
+    // LOGOUT API
     @PostMapping("/logout")
     public ResponseEntity<?> logout() {
         // JWT stateless hota hai, isliye server-side kuch clear nahi karte

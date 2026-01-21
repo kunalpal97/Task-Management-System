@@ -13,24 +13,24 @@ import java.util.function.Function;
 @Component
 public class JwtUtil {
 
-    // ✅ 32+ characters (256+ bits)
+    // 32+ characters (256+ bits) - Hash scure key should be long 
     private static final String SECRET =
             "THIS_IS_A_VERY_LONG_AND_SECURE_SECRET_KEY_123456";
 
     private final SecretKey SECRET_KEY =
             Keys.hmacShaKeyFor(SECRET.getBytes());
 
-    // 🔹 Extract email
+    // Extract email
     public String extractUsername(String token) {
         return extractClaim(token, Claims::getSubject);
     }
 
-    // 🔹 Extract expiration
+    // Extract expiration
     public Date extractExpiration(String token) {
         return extractClaim(token, Claims::getExpiration);
     }
 
-    // 🔹 Generic extractor
+    // Generic extractor
     public <T> T extractClaim(
             String token,
             Function<Claims, T> claimsResolver) {
@@ -39,7 +39,7 @@ public class JwtUtil {
         return claimsResolver.apply(claims);
     }
 
-    // 🔹 Parse JWT
+    // Parse JWT 
     private Claims extractAllClaims(String token) {
         return Jwts.parserBuilder()
                 .setSigningKey(SECRET_KEY)
@@ -48,12 +48,12 @@ public class JwtUtil {
                 .getBody();
     }
 
-    // 🔹 Expiry check
+    // Expiry check
     private boolean isTokenExpired(String token) {
         return extractExpiration(token).before(new Date());
     }
 
-    // 🔹 Generate token (LOGIN TIME)
+    // Generate token (LOGIN TIME)
     public String generateToken(String email) {
 
         return Jwts.builder()
@@ -66,7 +66,7 @@ public class JwtUtil {
                 .compact();
     }
 
-    // 🔹 Validate token
+    // Validate token
     public boolean validateToken(
             String token,
             UserDetails userDetails) {

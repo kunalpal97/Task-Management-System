@@ -196,12 +196,11 @@ http://localhost:8081/h2-console
 - **DTOs:** Used to keep API contracts clean and secure
 
 ---
-
-## 🎯 Interview Explanation (Short)
+<!-- ## 🎯 Interview Explanation (Short)
 
 > "I built a Spring Boot backend with JWT-based authentication where users can manage their own tasks. All task APIs are secured and user-isolated. JWT is validated on every request using a custom filter, and authorization checks ensure users cannot access or modify others’ data."
 
----
+--- -->
 
 ## 👤 Author
 

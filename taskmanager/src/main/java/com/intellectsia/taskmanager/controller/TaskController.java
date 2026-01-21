@@ -22,7 +22,7 @@ public class TaskController {
         this.userRepository = userRepository;
     }
 
-    // ✅ CREATE TASK
+    //  CREATE TASK - user Can create a task for himself
     @PostMapping
     public ResponseEntity<?> createTask(
             @RequestBody TaskRequest request,
@@ -39,7 +39,7 @@ public class TaskController {
         );
     }
 
-    // ✅ GET ALL TASKS
+    //  GET ALL TASKS - user can view All tasks created by himself
     @GetMapping
     public ResponseEntity<?> getTasks(Authentication authentication) {
 
@@ -50,7 +50,7 @@ public class TaskController {
         );
     }
 
-    // ✅ UPDATE TASK
+    // UPDATE TASK - if user wants to update the tasks he can do that 
     @PutMapping("/{id}")
     public ResponseEntity<?> updateTask(
             @PathVariable Long id,
@@ -69,7 +69,7 @@ public class TaskController {
         );
     }
 
-    // ✅ DELETE TASK
+    //  DELETE TASK - User does not want that task anymore he can delete it
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteTask(
             @PathVariable Long id,
@@ -82,7 +82,7 @@ public class TaskController {
         return ResponseEntity.ok("Task deleted successfully");
     }
 
-    // 🔹 COMMON METHOD
+    //  COMMON METHOD - to get logged in user details
     private User getLoggedInUser(Authentication authentication) {
         String email = authentication.getName();
         return userRepository.findByEmail(email)

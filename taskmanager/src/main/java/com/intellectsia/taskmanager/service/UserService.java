@@ -40,14 +40,14 @@ public class UserService {
 
         Optional<User> optionalUser = userRepository.findByEmail(email);
 
-        // ❌ User not found
+        // User not found
         if (optionalUser.isEmpty()) {
             throw new InvalidCredentialsException("Invalid email or password");
         }
 
         User user = optionalUser.get();
 
-        // ❌ Password mismatch
+        // Password mismatch
         if (!passwordEncoder.matches(password, user.getPassword())) {
             throw new InvalidCredentialsException("Invalid email or password");
         }

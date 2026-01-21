@@ -16,19 +16,19 @@ public class TaskService {
         this.taskRepository = taskRepository;
     }
 
-    // ✅ CREATE TASK
+    // CREATE TASK
     public Task createTask(String title, String description, User user) {
 
         Task task = new Task(title, description, user);
         return taskRepository.save(task);
     }
 
-    // ✅ GET USER TASKS
+    // GET USER TASKS
     public List<Task> getUserTasks(User user) {
         return taskRepository.findByUser(user);
     }
 
-    // ✅ UPDATE TASK (USER-WISE)
+    // UPDATE TASK (USER-WISE)
     public Task updateTask(
             Long taskId,
             String title,
@@ -49,7 +49,7 @@ public class TaskService {
         return taskRepository.save(task);
     }
 
-    // ✅ DELETE TASK (USER-WISE)
+    //  DELETE TASK (USER-WISE)
     public void deleteTask(Long taskId, User user) {
 
         Task task = taskRepository.findById(taskId)
