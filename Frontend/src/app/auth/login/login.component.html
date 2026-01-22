@@ -1,0 +1,34 @@
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <h2>Login</h2>
+
+    <form #loginForm="ngForm" (ngSubmit)="login(loginForm)">
+      <input
+        type="email"
+        placeholder="Email"
+        [(ngModel)]="email"
+        name="email"
+        required
+        email
+      />
+
+      <input
+        type="password"
+        placeholder="Password"
+        [(ngModel)]="password"
+        name="password"
+        required
+        minlength="6"
+      />
+
+      <button type="submit" [disabled]="loginForm.invalid">
+        Login
+      </button>
+    </form>
+
+    <p>
+      Don’t have an account?
+      <a routerLink="/signup">Sign up</a>
+    </p>
+  </div>
+</div>

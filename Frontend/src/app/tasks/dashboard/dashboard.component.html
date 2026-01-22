@@ -1,0 +1,70 @@
+<div class="dashboard-container">
+
+  <!-- HEADER -->
+  <header class="header">
+    <h2>📋 Task Dashboard</h2>
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </header>
+
+  <!-- TASK FORM -->
+  <div class="task-form">
+    <input
+      type="text"
+      placeholder="Task Title"
+      [(ngModel)]="title"
+      name="title"
+      autocomplete="off"
+    />
+
+    <textarea
+      rows="3"
+      placeholder="Task Description"
+      [(ngModel)]="description"
+      name="description"
+    ></textarea>
+
+    <div class="form-actions">
+      <button type="button" (click)="saveTask()">
+        {{ editingTaskId ? 'Update Task' : 'Add Task' }}
+      </button>
+
+      <button
+        type="button"
+        *ngIf="editingTaskId"
+        class="cancel"
+        (click)="resetForm()">
+        Cancel
+      </button>
+    </div>
+  </div>
+
+  <!-- TASK LIST -->
+  <div class="task-list" *ngIf="tasks.length > 0">
+    <div class="task-card" *ngFor="let task of tasks; trackBy: trackById">
+      <h3>{{ task.title }}</h3>
+      <p>{{ task.description }}</p>
+
+      <div class="actions">
+        <button
+          type="button"
+          class="edit"
+          (click)="editTask(task)">
+          ✏️ Edit
+        </button>
+
+        <button
+          type="button"
+          class="delete"
+          (click)="deleteTask(task.id)">
+          🗑️ Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMPTY STATE -->
+  <p *ngIf="tasks.length === 0" class="empty">
+    🚀 No tasks yet. Add your first task!
+  </p>
+
+</div>
